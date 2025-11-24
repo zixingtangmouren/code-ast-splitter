@@ -4,6 +4,7 @@ node_modules/
 # 构建输出
 lib/
 *.tsbuildinfo
+dist/
 
 # 日志
 logs

@@ -17,11 +17,11 @@ export class CodeIndexer {
   private dbPath: string;
 
   constructor() {
-    const apiKey = process.env.DASHSCOPE_API_KEY || 'sk-e8a5ddd3827d47439eda8a02877ab8fb';
+    const apiKey = process.env.DASHSCOPE_API_KEY;
 
     this.embeddings = new AlibabaTongyiEmbeddings({
       apiKey: apiKey,
-      modelName: 'text-embedding-v2' as any,
+      modelName: 'text-embedding-v4' as any,
     });
 
     this.projectsPath = path.join(__dirname, '../projects');

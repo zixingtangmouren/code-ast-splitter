@@ -1,72 +1,46 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { ValidationPipe } from '@nestjs/common';
-import { TransformInterceptor } from './common/interceptors/transform.interceptor';
-import { HttpExceptionFilter } from './common/filters/http-exception.filter';
-import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
+import { json } from 'express';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import * as fs from 'fs';
+import * as path from 'path';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  // 确保 logs 目录存在
+  const logDir = path.join(process.cwd(), 'logs');
+  if (!fs.existsSync(logDir)) {
+    fs.mkdirSync(logDir, { recursive: true });
+  }
 
-  // 使用 Winston Logger 替换默认的 NestJS Logger
-  const logger = app.get(WINSTON_MODULE_NEST_PROVIDER);
-  app.useLogger(logger);
+  const app = await NestFactory.create(AppModule, {
+    bufferLogs: true,
+  });
 
-  // 启用 CORS（允许前端访问）
+  // 使用 Winston 作为日志提供者
+  app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
+
+  // 启用 CORS，支持跨域请求（SSE 需要）
   app.enableCors({
-    origin: [
-      'http://localhost:3001', // 本地开发前端地址
-      'http://localhost:3000', // 也允许同端口
-      'https://deep-document-mcp.test.bytello.com', // 本地开发前端地址
-      'https://deep-document-mcp-micro-server.test.bytello.com', // 本地开发前端地址
-    ],
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    origin: true, // 允许所有来源，生产环境可以设置为特定域名
     credentials: true,
-    allowedHeaders: 'Content-Type,Authorization,Accept',
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'mcp-session-id'],
   });
 
-  // 设置全局路由前缀 /api，排除健康检查和 swagger 文档路径
-  app.setGlobalPrefix('api', {
-    exclude: ['', 'swagger', 'swagger-json'],
-  });
+  // 确保启用 JSON body 解析
+  app.use(json());
 
-  // 全局验证管道
-  app.useGlobalPipes(
-    new ValidationPipe({
-      transform: true, // 自动转换类型
-      whitelist: true, // 过滤掉 DTO 中未定义的属性
-      forbidNonWhitelisted: true, // 当存在未定义的属性时抛出错误
-    }),
-  );
-
-  // 获取 LoggerService 实例用于日志拦截器
-  const loggingInterceptor = app.get(LoggingInterceptor);
-
-  // 全局拦截器（先日志，再转换）
-  app.useGlobalInterceptors(loggingInterceptor);
-  app.useGlobalInterceptors(new TransformInterceptor());
-
-  // 全局异常过滤器
-  app.useGlobalFilters(new HttpExceptionFilter());
-
-  // 配置 Swagger
-  const config = new DocumentBuilder()
-    .setTitle('Deep Document Builder API')
-    .setDescription('深度文档构建器 API 文档')
-    .setVersion('1.0')
-    .build();
-
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('swagger', app, document);
-
-  const port = process.env.PORT ?? 3001;
+  const port = process.env.PORT ?? 3000;
   await app.listen(port);
 
-  logger.log(`应用已启动，监听端口: ${port}`, 'Bootstrap');
-  logger.log(`健康检查地址: http://localhost:${port}/`, 'Bootstrap');
-  logger.log(`Swagger 文档地址: http://localhost:${port}/swagger`, 'Bootstrap');
-  logger.log(`API 基础路径: http://localhost:${port}/api`, 'Bootstrap');
+  const logger = app.get(WINSTON_MODULE_NEST_PROVIDER);
+  logger.log(
+    `Application is running on: http://localhost:${port}`,
+    'Bootstrap',
+  );
 }
+
 bootstrap();

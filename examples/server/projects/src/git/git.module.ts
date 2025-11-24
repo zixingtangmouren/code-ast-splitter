@@ -1,14 +1,11 @@
 import { Module } from '@nestjs/common';
 import { GitService } from './git.service';
-import { ConfigModule } from '@nestjs/config';
+import { LoggerModule } from '../common/logger/logger.module';
+import { AppLoggerService } from '../common/logger/logger.service';
 
 @Module({
-  providers: [GitService],
+  imports: [LoggerModule],
+  providers: [GitService, AppLoggerService],
   exports: [GitService],
-  imports: [
-    ConfigModule.forRoot({
-      envFilePath: '.env',
-    }),
-  ],
 })
 export class GitModule {}
