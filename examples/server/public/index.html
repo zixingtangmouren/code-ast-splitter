@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代码向量搜索系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>🔍 代码向量搜索系统</h1>
+            <p>基于 AST 分割和向量化的智能代码搜索</p>
+        </header>
+
+        <!-- 索引控制区 -->
+        <section class="index-section">
+            <div class="index-controls">
+                <button id="startIndexBtn" class="btn btn-primary">
+                    <span class="btn-text">开始索引</span>
+                </button>
+                <div id="indexStatus" class="status-info" style="display: none;">
+                    <div class="status-text">
+                        <span id="statusText">准备就绪</span>
+                        <span id="progressText"></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧：搜索框 -->
+            <aside class="search-panel">
+                <h2>搜索</h2>
+                <div class="search-box">
+                    <textarea 
+                        id="searchInput" 
+                        placeholder="输入搜索内容，例如：用户认证、数据库连接、文件上传等..."
+                        rows="4"
+                    ></textarea>
+                    <div class="search-controls">
+                        <label>
+                            返回结果数：
+                            <select id="topKSelect">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                            </select>
+                        </label>
+                        <button id="searchBtn" class="btn btn-secondary">搜索</button>
+                    </div>
+                </div>
+                <div id="searchInfo" class="search-info"></div>
+            </aside>
+
+            <!-- 右侧：搜索结果列表 -->
+            <section class="results-panel">
+                <h2>搜索结果</h2>
+                <div id="resultsContainer" class="results-container">
+                    <div class="empty-state">
+                        <p>👈 在左侧输入搜索内容开始搜索</p>
+                        <p class="hint">提示：请先执行索引操作</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

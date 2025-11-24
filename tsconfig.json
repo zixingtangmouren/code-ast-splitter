@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    /* 基本选项 */
+    "target": "ES2020" /* 指定 ECMAScript 目标版本 */,
+    "module": "NodeNext" /* 指定模块代码生成 */,
+    "lib": ["ES2020"] /* 指定要包含在编译中的库文件 */,
+    "declaration": true /* 生成相应的 .d.ts 文件 */,
+    "declarationMap": true /* 生成 .d.ts 的 source map */,
+    "sourceMap": true /* 生成相应的 .map 文件 */,
+    "outDir": "./lib" /* 重定向输出目录 */,
+    "rootDir": "./src" /* 指定输入文件的根目录 */,
+    "removeComments": true /* 删除编译后的所有的注释 */,
+
+    /* 严格的类型检查选项 */
+    "strict": true /* 启用所有严格类型检查选项 */,
+    "noImplicitAny": true /* 不允许隐式的 any 类型 */,
+    "strictNullChecks": true /* 启用严格的 null 检查 */,
+    "strictFunctionTypes": true /* 启用严格的函数类型检查 */,
+    "strictBindCallApply": true /* 启用严格的 bind/call/apply 检查 */,
+    "strictPropertyInitialization": true /* 启用严格的属性初始化检查 */,
+    "noImplicitThis": true /* 不允许 this 有隐式的 any 类型 */,
+    "alwaysStrict": true /* 以严格模式解析并为每个源文件生成 "use strict" */,
+
+    /* 额外的检查 */
+    "noUnusedLocals": false /* 报告未使用的局部变量 */,
+    "noUnusedParameters": false /* 报告未使用的参数 */,
+    "noImplicitReturns": true /* 报告函数的不是所有代码路径都有返回值 */,
+    "noFallthroughCasesInSwitch": true /* 报告 switch 语句的 fallthrough 错误 */,
+
+    /* 模块解析选项 */
+    "moduleResolution": "NodeNext" /* 使用 NodeNext 风格解析模块 */,
+    "esModuleInterop": true /* 启用 ES 模块互操作性 */,
+    "allowSyntheticDefaultImports": true /* 允许从没有默认导出的模块中默认导入 */,
+    "resolveJsonModule": true /* 允许导入 JSON 文件 */,
+
+    /* Source Map 选项 */
+    "inlineSourceMap": false /* 不内联 source map */,
+    "inlineSources": false /* 不内联源代码到 source map */,
+
+    /* 其他选项 */
+    "skipLibCheck": true /* 跳过声明文件的类型检查 */,
+    "forceConsistentCasingInFileNames": true /* 禁止对同一个文件的不一致的引用 */
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "lib", "**/*.test.ts", "**/*.spec.ts", "examples/**/*"]
+}
